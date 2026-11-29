@@ -26,7 +26,7 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public DataPage<VUserList> getUsers(QueryPageRequest request) {
+    public DataPage<VUserList> find(QueryPageRequest request) {
         boolean canEditUserRoles = UserUtils.hasAuthority(Permissions.USER_ROLES_MODIFY_ALL);
         boolean canEdit = UserUtils.hasAuthority(Permissions.USERS_MODIFY_ALL);
 

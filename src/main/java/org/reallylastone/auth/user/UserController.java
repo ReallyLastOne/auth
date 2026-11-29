@@ -35,6 +35,6 @@ public class UserController {
     @Operation(summary = "Returns a paginated list of users")
     @PreAuthorize("hasAuthority('" + Permissions.USERS_READ_ALL + "')")
     public DataPage<VUserList> getUsers(@QueryRequest @Valid QueryPageRequest request) {
-        return userService.getUsers(request);
+        return userService.find(request);
     }
 }

@@ -9,5 +9,5 @@ public interface UserService {
 
     UserInfoDto getCurrent();
 
-    DataPage<VUserList> getUsers(QueryPageRequest request);
+    DataPage<VUserList> find(QueryPageRequest request);
 }

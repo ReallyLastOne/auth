@@ -31,7 +31,7 @@ public class UserRoleServiceImpl implements UserRoleService {
 
     @Override
     @Transactional
-    public GenericResponse<Void> updateUserRoles(String userId, UserRolesWriteDto dto) {
+    public GenericResponse<Void> update(String userId, UserRolesWriteDto dto) {
         vUserService.requireExistsNotDeleted(userId);
         roleService.requireExistsNotDeleted(dto.roleIds());
 
@@ -50,7 +50,7 @@ public class UserRoleServiceImpl implements UserRoleService {
     }
 
     @Override
-    public UserRolesReadDto getUserRoles(String userId) {
+    public UserRolesReadDto get(String userId) {
         var user = vUserService.getById(userId);
         var roles = userRoleRepository.findRolesForUser(userId);
 

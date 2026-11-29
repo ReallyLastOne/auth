@@ -6,7 +6,7 @@ import org.reallylastone.common.model.GenericResponse;
 
 public interface UserRoleService {
 
-    GenericResponse<Void> updateUserRoles(String userId, UserRolesWriteDto dto);
+    GenericResponse<Void> update(String userId, UserRolesWriteDto dto);
 
-    UserRolesReadDto getUserRoles(String userId);
+    UserRolesReadDto get(String userId);
 }

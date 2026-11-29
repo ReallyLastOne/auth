@@ -2,8 +2,9 @@ package org.reallylastone.auth.role;
 
 import static org.reallylastone.common.utils.Constants.AUTH_API_PREFIX;
 
+import org.reallylastone.auth.role.domain.dto.RoleCreateDto;
 import org.reallylastone.auth.role.domain.dto.RoleReadDto;
-import org.reallylastone.auth.role.domain.dto.RoleWriteDto;
+import org.reallylastone.auth.role.domain.dto.RoleUpdateDto;
 import org.reallylastone.auth.role.domain.entity.VRoleList;
 import org.reallylastone.auth.role.service.RoleService;
 import org.reallylastone.auth.utils.Permissions;
@@ -40,36 +41,36 @@ public class RoleController {
     @Operation(summary = "Returns a paginated list of roles")
     @PreAuthorize("hasAuthority('" + Permissions.ROLES_READ_ALL + "')")
     public DataPage<VRoleList> getRoles(@QueryRequest @Valid QueryPageRequest request) {
-        return roleService.getRoles(request);
+        return roleService.find(request);
     }
 
     @GetMapping("/{roleId}")
     @Operation(summary = "Get role by ID")
     @PreAuthorize("hasAuthority('" + Permissions.ROLES_READ_ALL + "')")
     public RoleReadDto getRole(@PathVariable Long roleId) {
-        return roleService.getRole(roleId);
+        return roleService.get(roleId);
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     @Operation(summary = "Create role")
     @PreAuthorize("hasAuthority('" + Permissions.ROLES_MODIFY_ALL + "')")
-    public GenericResponse<Void> createRole(@RequestBody @Valid RoleWriteDto request) {
-        return roleService.createRole(request);
+    public GenericResponse<Void> createRole(@RequestBody @Valid RoleCreateDto request) {
+        return roleService.create(request);
     }
 
     @PutMapping("/{roleId}")
     @Operation(summary = "Update role")
     @PreAuthorize("hasAuthority('" + Permissions.ROLES_MODIFY_ALL + "')")
     public GenericResponse<Void> updateRole(@PathVariable Long roleId,
-            @RequestBody @Valid RoleWriteDto request) {
-        return roleService.updateRole(roleId, request);
+            @RequestBody @Valid RoleUpdateDto request) {
+        return roleService.update(roleId, request);
     }
 
     @DeleteMapping("/{roleId}")
     @Operation(summary = "Delete role")
     @PreAuthorize("hasAuthority('" + Permissions.ROLES_MODIFY_ALL + "')")
     public GenericResponse<Void> deleteRole(@PathVariable Long roleId) {
-        return roleService.deleteRole(roleId);
+        return roleService.delete(roleId);
     }
 }

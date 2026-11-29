@@ -34,7 +34,7 @@ public class UserRoleController {
     @GetMapping("/{userId}")
     @PreAuthorize("hasAuthority('" + Permissions.USER_ROLES_READ_ALL + "')")
     public UserRolesReadDto getUserRoles(@PathVariable String userId) {
-        return userRoleService.getUserRoles(userId);
+        return userRoleService.get(userId);
     }
 
     @Operation(summary = "Replace the roles to the given user")
@@ -42,6 +42,6 @@ public class UserRoleController {
     @PreAuthorize("hasAuthority('" + Permissions.USER_ROLES_MODIFY_ALL + "')")
     public GenericResponse<Void> updateUserRoles(@PathVariable String userId,
             @RequestBody @Valid UserRolesWriteDto dto) {
-        return userRoleService.updateUserRoles(userId, dto);
+        return userRoleService.update(userId, dto);
     }
 }

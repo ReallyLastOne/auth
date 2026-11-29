@@ -36,15 +36,21 @@ dependencies {
     annotationProcessor libs.lombok.mapstruct.binding
     annotationProcessor libs.mapstruct.processor
     testImplementation libs.spring.boot.test
-    testImplementation libs.junit.jupiter
+    testImplementation libs.spring.boot.starter.webmvc.test
+    testImplementation libs.spring.boot.starter.data.jpa.test
+    testImplementation libs.spring.boot.starter.security.oauth2.resource.server.test
     testImplementation libs.mockito.junit.jupiter
+    testRuntimeOnly libs.h2
     testCompileOnly libs.lombok
-    testRuntimeOnly libs.junit.platform.launcher
     testAnnotationProcessor libs.lombok
 }
 
 tasks.named('test') {
     useJUnitPlatform()
+}
+
+tasks.named('processTestAot') {
+    enabled = false
 }
 
 springBoot {
